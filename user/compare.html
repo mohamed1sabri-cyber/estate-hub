@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Properties | EstateHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="container page-main">
+        <div class="page-intro">
+            <span class="eyebrow">MAKE AN INFORMED CHOICE</span>
+            <h1>Compare <em>properties.</em></h1>
+            <p>Choose up to three properties to compare their key details.</p>
+        </div>
+        <div id="compare-table-wrap"></div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="../js/data.js"></script><script src="../js/app.js"></script>
+    <script>
+        const ids=JSON.parse(localStorage.getItem('eh_compare')||'[]');
+        const arr=getProperties().filter(p=>ids.includes(p.id));
+        document.getElementById('compare-table-wrap').innerHTML=arr.length?`<div class="table-scroll"><table class="compare-table"><tr><th>Property</th>
+        ${arr.map(p=>`<td><img src="${p.image}" alt=""><b>
+        ${escapeHTML(p.title)}</b></td>`).join('')}</tr>
+        ${[['Price',p=>formatPrice(p)],['Type',p=>p.type],['Purpose',p=>p.purpose],['Location',p=>p.location],['Bedrooms',p=>p.beds],['Bathrooms',p=>p.baths],['Area',p=>p.area+' m²']].map(([k,f])=>`<tr><th>
+        ${k}</th>${arr.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="muted">No properties selected. Add properties to compare from the listings page.</p>'
+    </script>
+</body>
+</html>

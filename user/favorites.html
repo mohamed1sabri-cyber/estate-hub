@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites | EstateHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="container page-main">
+        <div class="page-intro">
+            <span class="eyebrow">YOUR SHORTLIST</span>
+            <h1>Saved <em>properties.</em></h1>
+        </div>
+        <div class="property-grid" id="favorite-list"></div>
+        <p id="favorite-empty" class="muted hidden">No saved properties yet. Explore the listings and tap the heart icon.</p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="../js/data.js"></script><script src="../js/app.js"></script>
+    <script>
+        const ids=JSON.parse(localStorage.getItem('eh_favorites')||'[]');
+        const all=getProperties();
+        const items=all.filter(p=>ids.includes(p.id));
+        document.getElementById('favorite-list').innerHTML=items.map(propertyCard).join('');document.getElementById('favorite-empty').classList.toggle('hidden',items.length>0);
+        bindFavoriteButtons()
+    </script>
+</body>
+</html>

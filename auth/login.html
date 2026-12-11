@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | EstateHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="auth-shell">
+    <form class="auth-card" id="login-form">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Sign <em>in.</em></h1>
+      <p class="muted">Access your EstateHub account.</p>
+      <label class="field-label">Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+      <label class="field-label">Password<input type="password" name="password" required placeholder="Enter your password"></label>
+      <button class="btn btn-gold full-btn">Sign in</button>
+      <p class="auth-switch">New to EstateHub? <a href="register.html">Create an account</a></p>
+      <p class="tiny muted">Admin demo: admin@estatehub.com / admin123. Buyer and Seller accounts can be created from the registration page. Demo only; do not use a real password.</p>
+    </form>
+  </main>
+    <div id="site-footer"></div>
+    <script src="../js/app.js"></script>
+    <script>
+         document.getElementById('login-form').addEventListener('submit',e=>{
+          e.preventDefault();
+          const d=Object.fromEntries(new FormData(e.target));
+          const users=JSON.parse(localStorage.getItem('eh_users')||'[]');
+          let u;
+          if(d.email.toLowerCase()==='admin@estatehub.com' && d.password==='admin123'){
+            u={name:'EstateHub Admin',email:d.email,role:'admin'};
+          } else {
+            u=users.find(x=>x.email.toLowerCase()===d.email.toLowerCase()&&x.password===d.password);
+          }
+          if(!u){alert('Incorrect email or password. Create a demo account first, or use the admin demo credentials.');return;}
+          localStorage.setItem('eh_current_user',JSON.stringify({name:u.name,email:u.email,role:u.role}));
+          const destinations={admin:'../admin/dashboard.html',seller:'../seller/dashboard.html',buyer:'../user/profile.html'};
+          location.href=destinations[u.role]||'../user/profile.html';});
+  </script>
+</body>
+</html>

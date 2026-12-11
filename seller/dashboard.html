@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | EstateHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="container page-main">
+        <div class="page-intro">
+            <span class="eyebrow">SELLER WORKSPACE</span>
+            <h1>Property <em>dashboard.</em></h1>
+            <p>Manage your listings and keep track of your portfolio.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>My listings</span>
+                <strong id="stat-listings">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Active listings</span>
+                <strong id="stat-active">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Pending review</span>
+                <strong id="stat-pending">0</strong>
+            </div>
+        </div>
+        <section class="panel seller-inbox-panel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INCOMING ENQUIRIES</span>
+                    <h2>Messages & <em>notifications</em></h2>
+                    <p class="muted tiny">Questions from buyers interested in your properties.</p>
+                </div>
+                <span class="inbox-total" id="seller-inbox-count">0 messages</span>
+            </div>
+            <div id="seller-inbox" class="seller-inbox"></div>
+            <p class="muted hidden" id="seller-inbox-empty">No enquiries yet. New buyer messages will appear here.</p>
+        </section>
+        <div class="section-heading">
+            <h2>Your <em>listings</em></h2>
+            <div class="row-actions">
+                <a class="btn btn-outline" href="../properties.html">Browse marketplace ↗</a>
+                <a class="btn btn-gold" href="add-property.html">＋ Add property</a>
+            </div>
+        </div>
+        <div class="property-grid" id="seller-listings"></div>
+        <p class="muted hidden" id="seller-empty">You haven't listed a property yet.</p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="../js/data.js"></script><script src="../js/app.js"></script><script src="../js/seller.js"></script>
+</body>
+</html>
