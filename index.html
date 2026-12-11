@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EstateHub — discover exceptional properties around the world.">
+  <title>EstateHub | Discover Your Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <span class="eyebrow"><i></i> THE WORLD, AT YOUR DOORSTEP</span>
+        <h1>Find a place<br>that feels <em>like yours.</em></h1>
+        <p>Discover exceptional homes, inspiring spaces and remarkable places across the globe.</p>
+        <a class="btn btn-gold" href="properties.html">Explore properties <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="search-wrap container">
+      <form class="search-panel" id="home-search">
+        <label>I'm looking to<select name="purpose"><option value="all">Buy or rent</option><option value="Buy">Buy</option><option value="Rent">Rent</option></select></label>
+        <label>Location<input name="location" placeholder="City, country or region"></label>
+        <label>Property type<select name="type"><option value="all">Any property</option><option>Apartment</option><option>Villa</option><option>House</option><option>Land</option><option>Commercial</option></select></label>
+        <button class="btn btn-gold search-btn">Search properties <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading"><div><span class="eyebrow">A HANDPICKED COLLECTION</span><h2>Featured <em>properties</em></h2></div><a class="text-link" href="properties.html">View all properties ↗</a></div>
+      <div class="property-grid" id="featured-properties"></div>
+    </section>
+
+    <section class="locations-section">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">EXPLORE THE WORLD</span><h2>Find your place <em>in the world.</em></h2></div><p class="muted">From vibrant city apartments to peaceful coastal retreats.</p></div>
+        <div class="location-grid">
+          <a class="location-card location-large" href="properties.html?location=Dubai"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85" alt="Dubai skyline"><span>UNITED ARAB EMIRATES</span><strong>Dubai</strong></a>
+          <a class="location-card" href="properties.html?location=London"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=85" alt="London"><span>UNITED KINGDOM</span><strong>London</strong></a>
+          <a class="location-card" href="properties.html?location=New York"><img src="https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?auto=format&fit=crop&w=800&q=85" alt="New York"><span>UNITED STATES</span><strong>New York</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container split-promo">
+      <div class="promo-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Modern luxury interior"></div>
+      <div class="promo-copy"><span class="eyebrow">YOUR PROPERTY, OUR PLATFORM</span><h2>Have a place<br>worth <em>sharing?</em></h2><p>Reach a global audience and put your property in front of people looking for their next place to call home.</p><a class="btn btn-outline" href="seller/add-property.html">List your property <span>↗</span></a></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/home.js"></script>
+</body>
+</html>
