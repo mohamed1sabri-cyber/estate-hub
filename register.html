@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | EstateHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="auth-shell">
+        <form class="auth-card" id="register-form">
+            <span class="eyebrow">JOIN ESTATEHUB</span>
+            <h1>Create your <em>account.</em></h1>
+            <label class="field-label">Full name<input name="name" required placeholder="Your name"></label>
+            <label class="field-label">Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+            <label class="field-label">Password<input type="password" name="password" minlength="6" required placeholder="At least 6 characters"></label>
+            <label class="field-label">I want to
+                <select name="role">
+                    <option value="buyer">Find a property</option>
+                    <option value="seller">List my properties</option>
+                </select>
+            </label>
+            <button class="btn btn-gold full-btn">Create account</button>
+            <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+            <p class="tiny muted">Demo account data is stored in LocalStorage. Do not use a real password.</p>
+        </form>
+    </main>
+    <div id="site-footer"></div>
+    <script src="../js/app.js"></script>
+    <script>
+    document.getElementById('register-form').addEventListener('submit',e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target));const users=JSON.parse(localStorage.getItem('eh_users')||'[]');
+    if(users.some(x=>x.email.toLowerCase()===d.email.toLowerCase()))return alert('An account with this email already exists.');users.push(d);
+    localStorage.setItem('eh_users',JSON.stringify(users));localStorage.setItem('eh_current_user',JSON.stringify({name:d.name,email:d.email,role:d.role}));
+    location.href=d.role==='seller'?'../seller/dashboard.html':'../user/profile.html'})
+    </script>
+</body>
+</html>
